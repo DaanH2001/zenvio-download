@@ -1,0 +1,1325 @@
+#av-player {
+  visibility: hidden;
+  z-index: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+html.tz-playing #av-player {
+  visibility: visible;
+  width: 100%;
+  height: 100%;
+}
+
+html:not(.tizen) #av-player {
+  display: none;
+}
+
+html.tz-playing, html.tz-playing body {
+  background: none !important;
+}
+
+html.tz-playing #app, html.tz-playing .toast {
+  visibility: hidden;
+}
+
+.tizen {
+  --gutter: 80px;
+  --header-h: 104px;
+  --radius: 16px;
+}
+
+.tizen body {
+  font-size: 21px;
+}
+
+.tizen h1 {
+  font-size: 46px;
+}
+
+.tizen h2 {
+  font-size: 30px;
+}
+
+.tizen .faint {
+  font-size: 18px;
+}
+
+.tizen .eyebrow {
+  font-size: 17px;
+}
+
+.tizen .muted {
+  font-size: inherit;
+}
+
+.tizen ::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.tizen .row-arrow {
+  display: none;
+}
+
+.tizen .row-more {
+  opacity: 1;
+  font-size: 18px;
+}
+
+.tizen .hero-slide:not(.active) {
+  display: none;
+}
+
+.tizen :focus {
+  outline-offset: 4px;
+  border-radius: 14px;
+  outline: 4px solid #fff;
+}
+
+.tizen .btn:focus {
+  outline-offset: 4px;
+  outline: 4px solid #fff;
+  transform: scale(1.05);
+  box-shadow: 0 10px 34px rgba(255, 61, 110, .45);
+}
+
+.tizen .btn.glass:focus {
+  background: rgba(255, 255, 255, .26);
+}
+
+.tizen .tab:focus, .tizen .chip:focus, .tizen .segmented button:focus {
+  outline-offset: 2px;
+  color: #fff;
+  background: rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  outline: 4px solid #fff;
+}
+
+.tizen .chip.active:focus {
+  background: var(--text);
+  color: #0b0b0f;
+}
+
+.tizen .icon-btn:focus, .tizen .fav-btn:focus, .tizen .avatar-btn:focus, .tizen .player-round:focus {
+  outline-offset: 2px;
+  background: var(--glass-2);
+  color: #fff;
+  border-radius: 50%;
+  outline: 4px solid #fff;
+}
+
+.tizen .brand:focus {
+  border-radius: 12px;
+}
+
+.tizen .card:focus {
+  outline: none;
+}
+
+.tizen .card:focus .art {
+  transform: scale(1.08);
+  box-shadow: 0 26px 56px rgba(0, 0, 0, .7), 0 0 0 4px #fff, 0 0 44px rgba(255, 61, 110, .55);
+}
+
+.tizen .card:focus .card-title {
+  color: #fff;
+}
+
+.tizen .card:focus .play-hover {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tizen .profile-tile:focus {
+  color: var(--text);
+  outline: none;
+}
+
+.tizen .profile-tile:focus .avatar-wrap {
+  transform: scale(1.1);
+}
+
+.tizen .profile-tile:focus .avatar {
+  box-shadow: 0 0 0 5px var(--bg), 0 0 0 10px #fff;
+}
+
+.tizen .pin-key:focus {
+  background: var(--grad);
+  color: #fff;
+  border-color: rgba(0, 0, 0, 0);
+  border-radius: 50%;
+  outline: none;
+  transform: scale(1.08);
+  box-shadow: 0 0 0 4px #fff;
+}
+
+.tizen .pin-key.text:focus {
+  background: rgba(255, 255, 255, .18);
+  border-radius: 999px;
+}
+
+.tizen .channel:focus {
+  outline-offset: -2px;
+  background: var(--surface-2);
+  border-radius: 14px;
+  outline: 4px solid #fff;
+}
+
+.tizen .channel:focus .ch-play {
+  opacity: 1;
+  transform: none;
+}
+
+.tizen .group-btn:focus {
+  outline-offset: -4px;
+  background: var(--glass-2);
+  color: #fff;
+  border-radius: 12px;
+  outline: 4px solid #fff;
+}
+
+.tizen .episode:focus {
+  outline-offset: 2px;
+  background: var(--surface-2);
+  outline: 4px solid #fff;
+}
+
+.tizen .episode:focus .play-hover {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tizen .menu-item:focus {
+  color: #fff;
+  background: rgba(255, 255, 255, .2);
+  outline: none;
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.tizen .emoji-opt:focus, .tizen .swatch:focus {
+  outline-offset: 3px;
+  outline: 4px solid #fff;
+  transform: scale(1.12);
+}
+
+.tizen .swatch:focus {
+  border-radius: 50%;
+}
+
+.tizen .input:focus, .tizen .search-input:focus {
+  border-color: #fff;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, .55);
+}
+
+.tizen .back-btn:focus {
+  outline-offset: 3px;
+  background: rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  outline: 4px solid #fff;
+}
+
+.tizen .link-btn:focus {
+  border-radius: 8px;
+  outline: 3px solid #fff;
+}
+
+.tizen .card-remove:focus {
+  opacity: 1;
+}
+
+.tizen .wordmark {
+  font-size: 34px;
+}
+
+.tizen .tab {
+  padding: 12px 22px;
+  font-size: 22px;
+}
+
+.tizen .tab:after {
+  width: 26px;
+  height: 4px;
+}
+
+.tizen .icon-btn, .tizen .fav-btn {
+  width: 56px;
+  height: 56px;
+}
+
+.tizen .icon-btn .ico, .tizen .fav-btn .ico {
+  width: 28px;
+  height: 28px;
+}
+
+.tizen .avatar.sm {
+  width: 50px;
+  height: 50px;
+  font-size: 28px;
+}
+
+.tizen .avatar.md {
+  width: 60px;
+  height: 60px;
+  font-size: 32px;
+}
+
+.tizen .avatar.xs {
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+}
+
+.tizen .menu {
+  width: 400px;
+}
+
+.tizen .menu-item {
+  padding: 13px 14px;
+  font-size: 21px;
+}
+
+.tizen .menu-item .ico {
+  width: 26px;
+  height: 26px;
+}
+
+.tizen .menu-label {
+  font-size: 15px;
+}
+
+.tizen .btn {
+  border-radius: 14px;
+  padding: 14px 26px;
+  font-size: 21px;
+}
+
+.tizen .btn .ico {
+  width: 24px;
+  height: 24px;
+}
+
+.tizen .btn.lg {
+  padding: 17px 32px;
+  font-size: 23px;
+}
+
+.tizen .btn.lg .ico {
+  width: 26px;
+  height: 26px;
+}
+
+.tizen .btn.small {
+  padding: 10px 18px;
+  font-size: 18px;
+}
+
+.tizen .btn.small .ico {
+  width: 21px;
+  height: 21px;
+}
+
+.tizen .input {
+  padding: 16px 18px;
+  font-size: 21px;
+}
+
+.tizen .form label, .tizen .field {
+  font-size: 18px;
+}
+
+.tizen .segmented button {
+  padding: 12px 24px;
+  font-size: 20px;
+}
+
+.tizen .chip {
+  padding: 11px 22px;
+  font-size: 20px;
+}
+
+.tizen .chip .count {
+  font-size: 16px;
+}
+
+.tizen .chip-meta {
+  padding: 6px 14px;
+  font-size: 18px;
+}
+
+.tizen .error-box, .tizen .info-box {
+  font-size: 19px;
+}
+
+.tizen .live-pill {
+  padding: 4px 9px;
+  font-size: 14px;
+}
+
+.tizen .toast {
+  padding: 16px 26px;
+  font-size: 21px;
+  bottom: 48px;
+}
+
+.tizen .gate-top .wordmark {
+  font-size: 40px;
+}
+
+.tizen .gate-title {
+  font-size: 64px;
+}
+
+.tizen .auth-card {
+  width: 620px;
+}
+
+.tizen .auth-title {
+  font-size: 44px;
+}
+
+.tizen .profile-tile {
+  width: 210px;
+}
+
+.tizen .avatar.xl {
+  width: 180px;
+  height: 180px;
+  font-size: 96px;
+}
+
+.tizen .profile-name {
+  font-size: 24px;
+}
+
+.tizen .pin-pad {
+  grid-template-columns: repeat(3, 100px);
+  grid-gap: 22px;
+  gap: 22px;
+}
+
+.tizen .pin-key {
+  width: 100px;
+  height: 100px;
+  font-size: 38px;
+}
+
+.tizen .pin-key.text {
+  font-size: 18px;
+}
+
+.tizen .pin-dots i {
+  width: 24px;
+  height: 24px;
+}
+
+.tizen .pin-error {
+  font-size: 20px;
+}
+
+.tizen .edit-card {
+  width: 1200px;
+}
+
+.tizen .swatch {
+  width: 52px;
+  height: 52px;
+}
+
+.tizen .emoji-opt {
+  font-size: 34px;
+}
+
+.tizen .row-scroller {
+  grid-auto-columns: 236px;
+  grid-gap: 26px;
+  gap: 26px;
+  padding-top: 22px;
+  padding-bottom: 30px;
+}
+
+.tizen .row-scroller.wide {
+  grid-auto-columns: 384px;
+}
+
+.tizen .grid {
+  grid-template-columns: repeat(auto-fill, minmax(226px, 1fr));
+  grid-gap: 38px 26px;
+  gap: 38px 26px;
+}
+
+.tizen .grid.wide-grid {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+}
+
+.tizen .card .card-title {
+  margin-top: 14px;
+  font-size: 20px;
+}
+
+.tizen .card .card-sub {
+  font-size: 17px;
+}
+
+.tizen .card .heart {
+  width: 34px;
+  height: 34px;
+}
+
+.tizen .card .heart .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.tizen .badge {
+  padding: 4px 10px 4px 8px;
+  font-size: 15px;
+}
+
+.tizen .rating {
+  font-size: 16px;
+}
+
+.tizen .play-hover {
+  width: 64px;
+  height: 64px;
+}
+
+.tizen .play-hover .ico {
+  width: 28px;
+  height: 28px;
+}
+
+.tizen .row-head h2 {
+  font-size: 30px;
+}
+
+.tizen .hero-title {
+  font-size: 84px;
+}
+
+.tizen .hero-overview {
+  max-width: 900px;
+  font-size: 24px;
+}
+
+.tizen .hero-content {
+  max-width: 960px;
+}
+
+.tizen .detail-title {
+  font-size: 72px;
+}
+
+.tizen .plot {
+  max-width: 1100px;
+  font-size: 23px;
+}
+
+.tizen .back-btn {
+  padding: 12px 20px 12px 14px;
+  font-size: 20px;
+}
+
+.tizen .back-btn .ico {
+  width: 24px;
+  height: 24px;
+}
+
+.tizen .episode .t {
+  font-size: 22px;
+}
+
+.tizen .episode .p {
+  font-size: 18px;
+}
+
+.tizen .episode {
+  grid-template-columns: 300px minmax(0, 1fr) auto;
+}
+
+.tizen .live {
+  grid-template-columns: 400px minmax(0, 1fr);
+}
+
+.tizen .groups-head {
+  font-size: 16px;
+}
+
+.tizen .group-filter {
+  font-size: 19px;
+}
+
+.tizen .group-btn {
+  padding: 14px 16px;
+  font-size: 21px;
+}
+
+.tizen .group-btn .count {
+  font-size: 17px;
+}
+
+.tizen .ch-head-title h2 {
+  font-size: 28px;
+}
+
+.tizen .ch-head-title .muted {
+  font-size: 18px;
+}
+
+.tizen .epg-legend {
+  font-size: 16px;
+}
+
+.tizen .channel {
+  contain-intrinsic-size: auto 100px;
+  grid-template-columns: 48px 132px minmax(200px, 340px) minmax(0, 1fr) auto;
+  padding: 12px 16px;
+}
+
+.tizen .ch-num {
+  font-size: 18px;
+  display: block;
+}
+
+.tizen .ch-logo {
+  width: 132px;
+  height: 74px;
+}
+
+.tizen .ch-name .name {
+  font-size: 22px;
+}
+
+.tizen .ch-play {
+  font-size: 16px;
+}
+
+.tizen .epg-cell {
+  min-height: 64px;
+  padding: 8px 16px;
+}
+
+.tizen .epg-time {
+  font-size: 16px;
+}
+
+.tizen .epg-title {
+  font-size: 19px;
+}
+
+.tizen .epg-cell.empty .epg-title {
+  font-size: 17px;
+}
+
+.tizen .search-box {
+  max-width: 1100px;
+}
+
+.tizen .search-input {
+  padding: 22px 24px 22px 72px;
+  font-size: 30px;
+}
+
+.tizen .search-box > .ico {
+  width: 32px;
+  height: 32px;
+  left: 24px;
+}
+
+.tizen .settings {
+  max-width: 1300px;
+}
+
+.tizen .settings-section h2 {
+  font-size: 18px;
+}
+
+.tizen .list-item {
+  padding: 20px 24px;
+}
+
+.tizen .list-item.faint {
+  font-size: 18px;
+}
+
+.tizen .check {
+  font-size: 19px;
+}
+
+.tizen .modal {
+  width: 760px;
+  padding: 36px;
+}
+
+.tizen .modal.wide {
+  width: 900px;
+}
+
+.tizen .empty h3 {
+  font-size: 32px;
+}
+
+.tizen .modal.side-panel {
+  width: 860px;
+  max-width: 100vw;
+  padding: 0;
+}
+
+.tizen .cat-manage-btn {
+  padding: 11px 20px 11px 16px;
+  font-size: 20px;
+}
+
+.tizen .cat-manage-btn .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.tizen .cat-manage-btn:focus {
+  outline-offset: 3px;
+  border-radius: 999px;
+  outline: 4px solid #fff;
+}
+
+.tizen .cat-manage-btn.compact {
+  padding: 7px 14px 7px 10px;
+  font-size: 16px;
+}
+
+.tizen .cat-head {
+  padding: 32px 32px 10px;
+}
+
+.tizen .cat-title h2 {
+  font-size: 32px;
+}
+
+.tizen .cat-tools {
+  padding: 10px 32px 16px;
+}
+
+.tizen .cat-label, .tizen .cat-stats {
+  font-size: 16px;
+}
+
+.tizen .cat-sort button {
+  padding: 12px 8px;
+  font-size: 18px;
+}
+
+.tizen .cat-search {
+  padding: 13px 16px 13px 50px;
+  font-size: 20px;
+}
+
+.tizen .cat-search-wrap > .ico {
+  width: 22px;
+  height: 22px;
+  left: 16px;
+}
+
+.tizen .cat-scroll {
+  padding: 10px 18px 20px;
+}
+
+.tizen .cat-row {
+  contain-intrinsic-size: auto 64px;
+  grid-template-columns: 0 30px minmax(0, 1fr) auto auto;
+  grid-gap: 14px;
+  gap: 14px;
+  padding: 10px 12px;
+}
+
+.tizen .cat-grip {
+  display: none;
+}
+
+.tizen .cat-check {
+  width: 28px;
+  height: 28px;
+}
+
+.tizen .cat-check:focus {
+  outline-offset: 3px;
+  border-radius: 6px;
+  outline: 4px solid #fff;
+}
+
+.tizen .cat-name {
+  font-size: 21px;
+}
+
+.tizen .cat-members, .tizen .cat-chip {
+  font-size: 16px;
+}
+
+.tizen .cat-badge {
+  font-size: 14px;
+}
+
+.tizen .cat-count {
+  font-size: 17px;
+}
+
+.tizen .cat-icon {
+  width: 52px;
+  height: 52px;
+}
+
+.tizen .cat-icon .ico {
+  width: 26px;
+  height: 26px;
+}
+
+.tizen .cat-icon:focus {
+  outline-offset: 0;
+  color: #fff;
+  background: rgba(255, 255, 255, .18);
+  border-radius: 12px;
+  outline: 4px solid #fff;
+}
+
+.tizen .cat-split {
+  padding: 8px 14px;
+  font-size: 17px;
+}
+
+.tizen .cat-row:focus-within {
+  border-color: var(--border-2);
+  background: rgba(255, 255, 255, .08);
+}
+
+.tizen .cat-selbar {
+  padding: 16px 32px;
+}
+
+.tizen .cat-sel-count {
+  font-size: 20px;
+}
+
+.tizen .cat-suggest {
+  grid-template-columns: 30px minmax(0, 1fr);
+  padding: 14px 16px;
+}
+
+.tizen .attribution {
+  font-size: 17px;
+}
+
+.tz-player {
+  z-index: 100;
+  color: #fff;
+  font-family: var(--font);
+  background: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.tz-osd-top, .tz-osd-bottom {
+  padding: 0 96px;
+  transition: opacity .4s, transform .4s;
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.tz-osd-top {
+  background: linear-gradient(rgba(0, 0, 0, .85), rgba(0, 0, 0, .35) 65%, rgba(0, 0, 0, 0));
+  padding-top: 56px;
+  padding-bottom: 90px;
+  top: 0;
+}
+
+.tz-osd-bottom {
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, .45) 35%, rgba(0, 0, 0, .88));
+  padding-top: 110px;
+  padding-bottom: 60px;
+  bottom: 0;
+}
+
+.tz-player.tz-idle .tz-osd-top {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+.tz-player.tz-idle .tz-osd-bottom {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.tz-eyebrow {
+  color: rgba(255, 255, 255, .75);
+  align-items: center;
+  grid-gap: 14px;
+  gap: 14px;
+  min-height: 26px;
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+}
+
+.tz-eyebrow > * + * {
+  margin-left: 14px;
+}
+
+.tz-eyebrow .live-pill {
+  font-size: 15px;
+}
+
+.tz-title {
+  letter-spacing: -.02em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, .6);
+  margin-top: 8px;
+  font-size: 44px;
+  font-weight: 800;
+  overflow: hidden;
+}
+
+.tz-bar {
+  background: rgba(255, 255, 255, .22);
+  border-radius: 8px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.tz-bar i {
+  background: linear-gradient(90deg, #ff3d6e, #ff8a3d);
+  border-radius: 8px;
+  width: 0;
+  height: 100%;
+  display: block;
+  box-shadow: 0 0 14px rgba(255, 61, 110, .7);
+}
+
+.tz-times {
+  font-variant-numeric: tabular-nums;
+  justify-content: space-between;
+  align-items: center;
+  grid-gap: 24px;
+  gap: 24px;
+  margin-top: 16px;
+  font-size: 24px;
+  font-weight: 600;
+  display: flex;
+}
+
+.tz-times > * + * {
+  margin-left: 24px;
+}
+
+.tz-hint {
+  color: rgba(255, 255, 255, .62);
+  text-align: center;
+  flex: 1;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.tz-state {
+  opacity: 0;
+  background: rgba(0, 0, 0, .5);
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  width: 128px;
+  height: 128px;
+  margin: -64px 0 0 -64px;
+  transition: opacity .25s, transform .25s;
+  display: flex;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: scale(.8);
+}
+
+.tz-state.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tz-state svg {
+  width: 56px;
+  height: 56px;
+}
+
+.tz-loading {
+  pointer-events: none;
+  margin: -38px 0 0 -38px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.tz-loading .ring {
+  width: 76px;
+  height: 76px;
+}
+
+.tz-msg {
+  background: rgba(22, 22, 29, .95);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 26px;
+  width: 900px;
+  margin-left: -450px;
+  padding: 36px 40px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+}
+
+.tz-msg h3 {
+  margin: 0 0 12px;
+  font-size: 32px;
+}
+
+.tz-msg p {
+  color: #c4c4cc;
+  margin: 0 0 26px;
+  font-size: 22px;
+  line-height: 1.5;
+}
+
+.tz-msg .row {
+  grid-gap: 18px;
+  gap: 18px;
+  display: flex;
+}
+
+.tz-msg .row > * {
+  margin-right: 18px;
+  margin-bottom: 18px;
+}
+
+.tz-msg .btn {
+  padding: 15px 30px;
+  font-size: 22px;
+}
+
+.tz-msg .btn:focus {
+  outline-offset: 4px;
+  outline: 4px solid #fff;
+  transform: scale(1.05);
+}
+
+.tz-too-old {
+  z-index: 200;
+  color: #f5f5f7;
+  background: #07070a;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 160px;
+  font-family: sans-serif;
+  display: flex;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.tz-too-old h1 {
+  margin: 0 0 24px;
+  font-size: 56px;
+}
+
+.tz-too-old p {
+  color: #a1a1aa;
+  max-width: 1300px;
+  margin: 0 0 14px;
+  font-size: 28px;
+}
+
+@supports not (inset: 0) {
+  .tizen .gate-bg, .tizen .modal-backdrop, .tizen .player, .tizen .hero-slide, .tizen .hero-bg, .tizen .detail-bg, .tizen .hero-shade, .tizen .detail-shade, .tizen .gate-vignette, .tizen .card .art img, .tizen .card .art:after, .tizen .ph, .tizen .edit-badge, .tizen .ep-thumb img, .tizen .hero-logo img {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .tizen .collage {
+    top: -20%;
+    bottom: -20%;
+    left: -20%;
+    right: -20%;
+  }
+}
+
+@supports not (aspect-ratio: 1) {
+  .tizen .card .art, .tizen .skel-card .skel.art {
+    height: 0;
+    padding-top: 150%;
+  }
+
+  .tizen .card.wide .art, .tizen .skel-card.wide .skel.art {
+    padding-top: 56.25%;
+  }
+
+  .tizen .ep-thumb {
+    height: 0;
+    padding-top: 56.25%;
+  }
+
+  .tizen .detail-cover {
+    height: 0;
+    padding-top: 150%;
+  }
+
+  .tizen .detail-cover img {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .tizen .hero-poster {
+    height: 0;
+    padding-top: 150%;
+  }
+
+  .tizen .hero-poster img {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .tizen .collage img {
+    height: 360px;
+  }
+
+  .tizen .emoji-opt {
+    height: 72px;
+  }
+
+  .tizen .card .art > .live-pill, .tizen .card .art > .heart, .tizen .card .art > .badge {
+    position: absolute;
+  }
+}
+
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .tizen .avatar {
+    background: var(--c);
+  }
+
+  .tizen .ph {
+    background: linear-gradient(160deg, #1e1e28, #111117);
+  }
+
+  .tizen .emoji-opt.on {
+    background: rgba(255, 255, 255, .18);
+  }
+}
+
+.tizen .tz-player .subs-overlay {
+  --subs-size: 46px;
+  width: 1600px;
+  transition: bottom .4s;
+  bottom: 90px;
+}
+
+.tizen .tz-player .subs-overlay[data-size="s"] {
+  --subs-size: 36px;
+}
+
+.tizen .tz-player .subs-overlay[data-size="l"] {
+  --subs-size: 60px;
+}
+
+.tizen .tz-player:not(.tz-idle) .subs-overlay {
+  bottom: 230px;
+}
+
+.tizen .tz-player .subs-panel {
+  z-index: 5;
+  border-radius: 24px;
+  grid-gap: 14px;
+  gap: 14px;
+  width: 700px;
+  max-height: 880px;
+  padding: 24px;
+  font-size: 22px;
+  top: 56px;
+  right: 80px;
+}
+
+.tizen .subs-head h3 {
+  font-size: 30px;
+}
+
+.tizen .subs-x {
+  width: 48px;
+  height: 48px;
+  font-size: 30px;
+}
+
+.tizen .subs-sub {
+  font-size: 17px;
+}
+
+.tizen .subs-item {
+  border-radius: 14px;
+  grid-column-gap: 14px;
+  column-gap: 14px;
+  padding: 14px 18px;
+}
+
+.tizen .subs-main {
+  font-size: 22px;
+}
+
+.tizen .subs-meta {
+  font-size: 17px;
+}
+
+.tizen .subs-lang {
+  min-width: 52px;
+  font-size: 17px;
+}
+
+.tizen .subs-tag {
+  font-size: 14px;
+}
+
+.tizen .subs-status, .tizen .subs-note, .tizen .subs-error, .tizen .subs-label {
+  font-size: 19px;
+}
+
+.tizen .subs-search .input {
+  padding: 12px 16px;
+  font-size: 21px;
+}
+
+.tizen .subs-seg button {
+  padding: 10px 18px;
+  font-size: 19px;
+}
+
+.tizen .subs-offval {
+  min-width: 80px;
+  font-size: 22px;
+}
+
+.tizen .subs-credit {
+  font-size: 17px;
+}
+
+.tizen .subs-item:focus {
+  outline-offset: 0;
+  background: rgba(255, 255, 255, .18);
+  border-radius: 14px;
+  outline: 4px solid #fff;
+}
+
+.tizen .subs-x:focus {
+  outline-offset: 2px;
+  border-radius: 50%;
+  outline: 4px solid #fff;
+}
+
+.tizen .tz-player .intro-layer {
+  z-index: 4;
+  grid-gap: 16px;
+  gap: 16px;
+  transition: bottom .4s;
+  bottom: 110px;
+  right: 96px;
+}
+
+.tizen .tz-player:not(.tz-idle) .intro-layer {
+  bottom: 250px;
+}
+
+.tizen .intro-skip {
+  border-width: 2px;
+  border-radius: 16px;
+  padding: 18px 34px;
+  font-size: 26px;
+}
+
+.tizen .intro-skip:focus {
+  outline-offset: 4px;
+  color: #0b0b0f;
+  background: #fff;
+  outline: 4px solid #fff;
+  transform: scale(1.05);
+}
+
+.tizen .intro-note {
+  border-radius: 18px;
+  grid-gap: 18px;
+  gap: 18px;
+  padding: 12px 14px 12px 24px;
+  font-size: 22px;
+}
+
+.tizen .intro-note > * + * {
+  margin-left: 18px;
+}
+
+.tizen .intro-note .btn {
+  padding: 10px 20px;
+  font-size: 21px;
+}
+
+.tizen .tz-player .next-layer {
+  z-index: 4;
+  transition: bottom .4s;
+  bottom: 110px;
+  right: 96px;
+}
+
+.tizen .tz-player:not(.tz-idle) .next-layer {
+  bottom: 250px;
+}
+
+.tizen .next-card {
+  border-radius: 22px;
+  grid-gap: 10px;
+  gap: 10px;
+  width: 560px;
+  padding: 24px 28px;
+}
+
+.tizen .next-eyebrow {
+  font-size: 22px;
+}
+
+.tizen .next-title {
+  font-size: 28px;
+}
+
+.tizen .next-actions {
+  grid-gap: 16px;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.tizen .next-actions > * + * {
+  margin-left: 16px;
+}
+
+.tizen .next-actions .btn {
+  border-radius: 14px;
+  padding: 12px 24px;
+  font-size: 22px;
+}
+
+.tizen .next-actions .btn:focus {
+  outline-offset: 4px;
+  color: #0b0b0f;
+  background: #fff;
+  outline: 4px solid #fff;
+  transform: scale(1.05);
+}

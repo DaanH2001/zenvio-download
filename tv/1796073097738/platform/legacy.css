@@ -1,0 +1,115 @@
+.tizen .hero-poster {
+  height: 390px;
+  padding-top: 0;
+}
+
+.tizen .hero-poster img {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.tizen .ph-ico {
+  height: 34px;
+}
+
+.tizen .hero-page .topbar:not(.scrolled) {
+  background: linear-gradient(rgba(7, 7, 10, .85), rgba(7, 7, 10, 0));
+}
+
+.tizen .glow, .tizen .collage {
+  display: none !important;
+}
+
+.tizen *, .tizen :before, .tizen :after {
+  filter: none !important;
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+}
+
+.tizen .hero-bg.blurred img, .tizen .detail-bg.blurred img {
+  opacity: .35;
+  transform: none;
+}
+
+.tizen .hero-bg img, .tizen .detail-bg img {
+  animation: none !important;
+  transform: none !important;
+}
+
+.tizen * {
+  transition-duration: .1s !important;
+}
+
+.tizen .skel {
+  animation: none !important;
+}
+
+.tizen .card .art {
+  background: #1a1a22;
+  box-shadow: none !important;
+  transition: none !important;
+  transform: none !important;
+}
+
+.tizen .card .art:after {
+  display: none !important;
+}
+
+.tizen .card:focus .art {
+  transform: none !important;
+  box-shadow: 0 0 0 5px #fff !important;
+}
+
+.tizen .card .play-hover {
+  display: none !important;
+}
+
+.tizen .btn, .tizen .chip, .tizen .tab, .tizen .group-btn, .tizen .channel {
+  transition: none !important;
+}
+
+.tizen .btn:focus {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.tizen .btn.primary {
+  box-shadow: none !important;
+}
+
+.tizen .topbar, .tizen .topbar.scrolled, .tizen .hero-page .topbar:not(.scrolled) {
+  background: #07070a !important;
+  border-bottom-color: rgba(0, 0, 0, 0) !important;
+  transition: none !important;
+}
+
+.tizen .row-arrow {
+  display: none !important;
+}
+
+.tizen .rating, .tizen .chip-meta, .tizen .play-hover, .tizen .btn.glass {
+}
+
+.tizen .chip-bar-wrap:after {
+  display: none !important;
+}
+
+.tizen .media-row, .tizen .row-scroller {
+  contain: layout paint;
+}
+
+.tizen .ring {
+  box-sizing: border-box;
+  border: 3px solid rgba(255, 255, 255, .18);
+  border-top-color: #ff3d6e;
+  background: none !important;
+  animation: .9s linear infinite spin !important;
+  -webkit-mask: none !important;
+}
+
+.tizen .ring.lg {
+  border-width: 6px;
+  width: 72px;
+  height: 72px;
+}

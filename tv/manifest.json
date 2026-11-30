@@ -1,0 +1,4 @@
+{
+  "payload": "{\"build\":1796073097738,\"dir\":\"1796073097738\",\"minLoader\":1,\"files\":[{\"p\":\"js/config.js\",\"k\":\"js\",\"sha\":\"4480bec774cb727cefe78c1377119bafb9c7c1576cce99611eea5bd3e40dc8db\"},{\"p\":\"css/style.css\",\"k\":\"css\",\"sha\":\"ef8901b7b80dc5fd5189e5271c45f524a8e8bb38eff478f7c577161ae636a25b\"},{\"p\":\"platform/tizen.css\",\"k\":\"css\",\"sha\":\"bdfc33a50317be5f7542f115a7dbe12fce41bd3dcb8b5f5bf6bd3cb09a9d4d17\"},{\"p\":\"platform/legacy.css\",\"k\":\"css\",\"sha\":\"7a59f5b2d9e55cecd9dd4134a6b572d552c7a75a12cbf984a43dc4d9b9d77413\"},{\"p\":\"platform/tizen-adapter.js\",\"k\":\"js\",\"sha\":\"8c8d5e428885036a9653b5a2161e71f388929562b18cc44dcee0be942391b67f\"},{\"p\":\"js/app.legacy.js\",\"k\":\"app\",\"sha\":\"0109065cef02e7f0adea0ab3e79ccb5d786677dfd84288d2b6016ab870fec9e3\"}],\"published\":\"2026-11-30T21:11:45.287Z\"}",
+  "sig": "WUDIZM07Ea3t5IKyb+/W17vvZVKbmoRQsMin3WDl+8QSinvvHRgiEpiEyW0oG7qN4QSKd262wUzoK/NbXIbA1g=="
+}
