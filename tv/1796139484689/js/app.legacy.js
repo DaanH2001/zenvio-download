@@ -6066,7 +6066,7 @@ window.__ZENVIO_BOOT = 'laden';
         const keys = [];
         for (let i = 0; i < s.length; i++) {
           const k = s.key(i);
-          if (k && k.startsWith("zenvio")) keys.push(k);
+          if (k && k.startsWith("zenvio") && !k.startsWith("zenvio.tvupdate.")) keys.push(k);
         }
         for (const k of keys) s.removeItem(k);
       } catch (e) {
@@ -7340,11 +7340,17 @@ window.__ZENVIO_BOOT = 'laden';
     return plain.replace(/&(?![a-z]+;|#\d+;)/gi, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/&lt;(\/?)([ibu])&gt;/gi, "<$1$2>").replace(/&lt;[^&]*?&gt;/g, "").replace(/\n/g, "<br>");
   }
   var SIZES = [["s", "Klein"], ["m", "Normaal"], ["l", "Groot"]];
+  var BACKGROUNDS = [["none", "Doorzichtig"], ["half", "Half"], ["black", "Zwart"]];
+  var subsBg = () => {
+    const v = store.get("subs.bg", "none");
+    return BACKGROUNDS.some(([k]) => k === v) ? v : "none";
+  };
   function createSubtitleOverlay(container, getTime) {
     const el = document.createElement("div");
     el.className = "subs-overlay";
     el.setAttribute("aria-live", "off");
     el.dataset.size = store.get("subs.size", "m");
+    el.dataset.bg = subsBg();
     container.append(el);
     let cues = [];
     let offset = 0;
@@ -7405,6 +7411,13 @@ window.__ZENVIO_BOOT = 'laden';
       },
       get size() {
         return el.dataset.size;
+      },
+      setBackground(bg) {
+        el.dataset.bg = bg;
+        store.set("subs.bg", bg);
+      },
+      get background() {
+        return el.dataset.bg;
       },
       setVisible(on) {
         visible = !!on;
@@ -8499,6 +8512,68 @@ window.__ZENVIO_BOOT = 'laden';
   }
   var library = new Library();
 
+  // web/public/js/syncbox.js
+  var SYNC_ITER = 2e5;
+  var SYNC_ALG = "PBKDF2-SHA256/AES-256-GCM";
+  var EPOCH2 = "1970-01-01T00:00:00Z";
+  var context = (uid) => "zenvio-sync-v1:" + String(uid).toLowerCase();
+  function subtle() {
+    const s = typeof crypto !== "undefined" && (crypto.subtle || crypto.webkitSubtle);
+    if (!s) throw new Error("Dit apparaat kan je gegevens niet versleutelen (geen WebCrypto). Werk je browser of tv bij.");
+    return s;
+  }
+  var enc = (s) => new TextEncoder().encode(s);
+  function toB64(bytes) {
+    let s = "";
+    const u = new Uint8Array(bytes);
+    for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768));
+    return btoa(s);
+  }
+  function fromB64(b64) {
+    const s = atob(b64);
+    const u = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return u;
+  }
+  async function deriveSyncKey(password, uid) {
+    const s = subtle();
+    const base = await s.importKey("raw", enc(String(password)), { name: "PBKDF2" }, false, ["deriveBits"]);
+    const bits = await s.deriveBits({ name: "PBKDF2", hash: { name: "SHA-256" }, salt: enc(context(uid)), iterations: SYNC_ITER }, base, 256);
+    return toB64(bits);
+  }
+  function aesKey(keyB64, usage) {
+    return subtle().importKey("raw", fromB64(keyB64), { name: "AES-GCM" }, false, [usage]);
+  }
+  function isEncrypted(data) {
+    return !!(data && typeof data === "object" && data.encrypted && typeof data.encrypted === "object" && typeof data.encrypted.data === "string");
+  }
+  async function encryptDoc(doc, keyB64, uid) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const key = await aesKey(keyB64, "encrypt");
+    const ct = await subtle().encrypt({ name: "AES-GCM", iv, additionalData: enc(context(uid)), tagLength: 128 }, key, enc(JSON.stringify(doc)));
+    const out = new Uint8Array(12 + ct.byteLength);
+    out.set(iv, 0);
+    out.set(new Uint8Array(ct), 12);
+    return {
+      version: 2,
+      updatedAt: EPOCH2,
+      encrypted: { v: 1, alg: SYNC_ALG, iter: SYNC_ITER, updatedAt: String(doc.updatedAt || EPOCH2), data: toB64(out) }
+    };
+  }
+  async function decryptDoc(envelope, keyB64, uid) {
+    const e = envelope.encrypted;
+    if (e.v !== 1 || e.alg !== SYNC_ALG || e.iter !== SYNC_ITER) {
+      const err = new Error("onbekend versleutelingsformaat");
+      err.code = "format";
+      throw err;
+    }
+    const all = fromB64(e.data);
+    if (all.length < 12 + 16) throw new Error("versleutelde gegevens te kort");
+    const key = await aesKey(keyB64, "decrypt");
+    const pt = await subtle().decrypt({ name: "AES-GCM", iv: all.subarray(0, 12), additionalData: enc(context(uid)), tagLength: 128 }, key, all.subarray(12));
+    return JSON.parse(new TextDecoder("utf-8").decode(pt));
+  }
+
   // web/public/js/sync.js
   var cfg = () => window.ZENVIO_CONFIG || {};
   function isConfigured() {
@@ -8531,6 +8606,15 @@ window.__ZENVIO_BOOT = 'laden';
       super();
       const s = store.get("session");
       this.session = s && s.access_token && s.user && s.user.id ? s : null;
+      const k = store.get("syncKey");
+      this.key = this.session && k && k.uid === this.session.user.id && typeof k.k === "string" ? k.k : null;
+      this.freshKey = false;
+      this.verified = false;
+      if (this.session && !this.key) {
+        this.session = null;
+        store.remove("session");
+        store.set("syncNotice", "Log één keer opnieuw in. Je gegevens worden voortaan versleuteld opgeslagen, zodat niemand anders je serverlogins kan lezen.");
+      }
       this.status = { state: "idle", at: null, message: null };
       this.pushTimer = null;
       this.pushing = false;
@@ -8546,7 +8630,7 @@ window.__ZENVIO_BOOT = 'laden';
       this.dispatchEvent(new CustomEvent(type, { detail }));
     }
     get loggedIn() {
-      return !!(this.session && isConfigured());
+      return !!(this.session && this.key && isConfigured());
     }
     get email() {
       var _a, _b;
@@ -8574,8 +8658,12 @@ window.__ZENVIO_BOOT = 'laden';
     }
     clearSession() {
       this.session = null;
+      this.key = null;
+      this.freshKey = false;
+      this.verified = false;
       clearTimeout(this.pushTimer);
       store.remove("session");
+      store.remove("syncKey");
       this.setStatus("idle");
       this.emit("session");
     }
@@ -8646,11 +8734,29 @@ window.__ZENVIO_BOOT = 'laden';
       this.emit("expired");
     }
     // ---------- Account ----------
+    /** Sleutel afleiden en bewaren vóór de sessie actief wordt (zodat er nooit onversleuteld gepusht wordt). */
+    async prepareKey(data, password) {
+      var _a;
+      const uid = (_a = data.user) == null ? void 0 : _a.id;
+      if (!uid) throw new SyncError("Onverwacht antwoord van de accountserver.", "unexpected", 0);
+      let k;
+      try {
+        k = await deriveSyncKey(password, uid);
+      } catch (e) {
+        throw new SyncError(e.message || "Versleutelen is op dit apparaat niet mogelijk.", "crypto", 0);
+      }
+      this.key = k;
+      this.freshKey = true;
+      this.verified = false;
+      store.set("syncKey", { uid, k });
+      store.remove("syncNotice");
+    }
     async signIn(email, password) {
       const res = await this.raw("/auth/v1/token?grant_type=password", { method: "POST", body: { email, password } });
       if (!res.ok) throw await this.httpError(res);
       const data = await this.readJSON(res);
       if (!data || !data.access_token) throw new SyncError("Onverwacht antwoord van de accountserver.", "unexpected", res.status);
+      await this.prepareKey(data, password);
       this.setSession(data);
       await this.pull();
     }
@@ -8660,6 +8766,7 @@ window.__ZENVIO_BOOT = 'laden';
       if (!res.ok) throw await this.httpError(res);
       const data = await this.readJSON(res);
       if (data && data.access_token) {
+        await this.prepareKey(data, password);
         this.setSession(data);
         await this.pull();
         return { confirm: false };
@@ -8705,8 +8812,37 @@ window.__ZENVIO_BOOT = 'laden';
           if (!res.ok) throw await this.httpError(res);
           const rows = await this.readJSON(res) || [];
           const row2 = Array.isArray(rows) ? rows[0] : null;
-          const remote = row2 && row2.data && typeof row2.data === "object" && Array.isArray(row2.data.profiles) && row2.data.profiles.length ? row2.data : null;
           const knownUser = store.get("syncedUser") === uid;
+          let data = row2 && row2.data && typeof row2.data === "object" ? row2.data : null;
+          let wasPlain = false;
+          if (isEncrypted(data)) {
+            try {
+              data = await decryptDoc(data, this.key, uid);
+            } catch (e) {
+              if (e && e.code === "format") {
+                this.setStatus("error", "Je gegevens zijn opgeslagen door een nieuwere versie van Zenvio. Werk de app bij om te synchroniseren.");
+                return;
+              }
+              if (!this.freshKey) {
+                store.set("syncNotice", "Je wachtwoord is gewijzigd. Log opnieuw in met je nieuwe wachtwoord.");
+                this.expire();
+                return;
+              }
+              this.verified = true;
+              if (knownUser) {
+                this.pulling = null;
+                await this.pushNow();
+                return;
+              }
+              this.setStatus("error", "Je opgeslagen gegevens zijn versleuteld met een vorig wachtwoord en kunnen niet worden geopend. Voeg je playlists opnieuw toe; daarna worden ze met je huidige wachtwoord opgeslagen.");
+              return;
+            }
+          } else if (data) {
+            wasPlain = true;
+          }
+          this.verified = true;
+          this.freshKey = false;
+          const remote = data && Array.isArray(data.profiles) && data.profiles.length ? data : null;
           if (!remote) {
             this.pulling = null;
             await this.pushNow();
@@ -8718,7 +8854,11 @@ window.__ZENVIO_BOOT = 'laden';
             state.replace(remote);
             store.set("syncedUser", uid);
             this.setStatus("ok");
-          } else if (lT > rT) {
+            if (wasPlain) {
+              this.pulling = null;
+              await this.pushNow();
+            }
+          } else if (lT > rT || wasPlain) {
             this.pulling = null;
             await this.pushNow();
           } else {
@@ -8745,6 +8885,10 @@ window.__ZENVIO_BOOT = 'laden';
         await this.pulling;
         if (!this.loggedIn) return;
       }
+      if (!this.verified) {
+        await this.pull();
+        return;
+      }
       if (this.pushing) {
         this.pushAgain = true;
         return;
@@ -8757,10 +8901,12 @@ window.__ZENVIO_BOOT = 'laden';
           state.persist();
         }
         const uid = this.userId;
+        if (!this.key) throw new SyncError("Log opnieuw in om te synchroniseren.", "nokey", 0);
+        const data = await encryptDoc(state.doc, this.key, uid);
         const res = await this.authed("/rest/v1/user_state", {
           method: "POST",
           headers: { Prefer: "resolution=merge-duplicates,return=minimal" },
-          body: { user_id: uid, data: state.doc, updated_at: state.doc.updatedAt }
+          body: { user_id: uid, data, updated_at: state.doc.updatedAt }
         });
         if (!res.ok) throw await this.httpError(res);
         store.set("syncedUser", uid);
@@ -9591,6 +9737,22 @@ window.__ZENVIO_BOOT = 'laden';
           text: label,
           onclick: () => {
             overlay.setSize(k);
+            render();
+          }
+        })))
+      ));
+      kids.push(h(
+        "div",
+        { class: "subs-row" },
+        h("span", { class: "subs-label", text: "Achtergrond" }),
+        h("div", { class: "segmented subs-seg" }, BACKGROUNDS.map(([k, label]) => h("button", {
+          type: "button",
+          class: overlay.background === k ? "active" : "",
+          dataset: { k: "bg-" + k },
+          "aria-pressed": overlay.background === k ? "true" : "false",
+          text: label,
+          onclick: () => {
+            overlay.setBackground(k);
             render();
           }
         })))
@@ -11728,6 +11890,11 @@ window.__ZENVIO_BOOT = 'laden';
       h("p", { class: "auth-disclaimer", text: DISCLAIMER })
     ), { name: "login" });
     setMode("login");
+    const notice = store.get("syncNotice");
+    if (notice) {
+      info.textContent = notice;
+      info.hidden = false;
+    }
     setTimeout(() => email.focus(), 50);
   }
   function showProfiles(mode = "pick") {
@@ -11939,7 +12106,7 @@ window.__ZENVIO_BOOT = 'laden';
       pinBox.replaceChildren();
       if (pinAction === "set") {
         pinBox.append(
-          h("p", { class: "muted", text: "Kies 4 cijfers. Bij het kiezen van dit profiel wordt om de pincode gevraagd." }),
+          h("p", { class: "muted", text: "Kies 4 cijfers. Bij het kiezen van dit profiel wordt om de pincode gevraagd. Dit is een kinderslot: het houdt anderen uit je profiel, maar beveiligt je gegevens niet." }),
           h("div", { class: "row" }, pinInput, h("button", { type: "button", class: "btn glass small", text: "Annuleren", onclick: () => {
             pinAction = "keep";
             pinInput.value = "";
@@ -14198,7 +14365,7 @@ window.__ZENVIO_BOOT = 'laden';
   });
   sync.addEventListener("status", updateSyncStatus);
   sync.addEventListener("expired", () => {
-    toast("Je sessie is verlopen. Log opnieuw in.");
+    toast(store.get("syncNotice") || "Je sessie is verlopen. Log opnieuw in.");
     if (!isPlayerOpen()) route();
   });
   var freeViewActive = () => screen === "main" && !detailEl && !isPlayerOpen() && (ui2.tab === "discover" || ui2.tab === "home") && library.sources.length > 0;
@@ -14302,6 +14469,7 @@ window.__ZENVIO_BOOT = 'laden';
   }
   library.init();
   route();
+  if (app.childElementCount) window.__ZENVIO_BOOT = "klaar";
   if (sync.loggedIn) sync.pull();
 })();
-window.__ZENVIO_BOOT = 'klaar';
+if (window.__ZENVIO_BOOT !== 'klaar') window.__ZENVIO_BOOT = 'geladen';

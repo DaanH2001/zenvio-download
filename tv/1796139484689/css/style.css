@@ -4538,6 +4538,19 @@ main {
   display: inline;
 }
 
+.subs-overlay[data-bg="none"] .subs-cue {
+  text-shadow: -.035em 0 #000, .035em 0 #000, 0 -.035em #000, 0 .035em #000, -.025em -.025em #000, .025em -.025em #000, -.025em .025em #000, .025em .025em #000;
+  background: none;
+}
+
+.subs-overlay[data-bg="half"] .subs-cue {
+  background: rgba(0, 0, 0, .4);
+}
+
+.subs-overlay[data-bg="black"] .subs-cue {
+  background: rgba(0, 0, 0, .88);
+}
+
 .player.is-casting .subs-overlay {
   display: none;
 }
